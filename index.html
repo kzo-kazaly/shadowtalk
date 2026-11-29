@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShadowTalk — English shadowing practice</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#5546e0"/><g stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M10 17v6M16 12v16M22 15v10M28 10v20"/></g></svg>ShadowTalk</a>
+  <nav><a href="#home" data-i18n="navLessons"></a><a href="#method" data-i18n="navMethod"></a><a href="#feedback" data-i18n="navContact"></a></nav>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="kz">ҚАЗ</button></div>
+</header>
+<main>
+  <section id="view-home">
+    <div class="hero">
+      <div class="heroText">
+        <span class="badge" data-i18n="badge"></span>
+        <h1 data-i18n="heroTitle"></h1>
+        <p data-i18n="heroText"></p>
+        <div class="row"><button id="startBtn" class="primary big" data-i18n="start"></button><a class="btn big" href="#method" data-i18n="howBtn"></a></div>
+      </div>
+      <svg class="art" viewBox="0 0 520 440" aria-hidden="true">
+        <defs>
+          <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f83ff"/><stop offset="1" stop-color="#4a3bd1"/></linearGradient>
+          <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb3d1"/><stop offset="1" stop-color="#ee6aa2"/></linearGradient>
+          <linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#ffb43d"/></linearGradient>
+          <linearGradient id="gD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a6efdf"/><stop offset="1" stop-color="#3cc4aa"/></linearGradient>
+          <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#2b236e" flood-opacity=".2"/></filter>
+        </defs>
+        <circle cx="272" cy="222" r="190" fill="#ebe9fb"/>
+        <circle cx="272" cy="222" r="138" fill="#e1defa"/>
+        <g filter="url(#sh)" fill="none">
+          <path d="M132 254v-42c0-84 58-142 138-142s138 58 138 142v42" stroke="url(#gA)" stroke-width="30" stroke-linecap="round"/>
+          <rect x="102" y="224" width="66" height="116" rx="31" fill="url(#gB)"/>
+          <rect x="372" y="224" width="66" height="116" rx="31" fill="url(#gB)"/>
+          <rect x="152" y="236" width="28" height="92" rx="13" fill="#4a3bd1"/>
+          <rect x="360" y="236" width="28" height="92" rx="13" fill="#4a3bd1"/>
+        </g>
+        <g class="float" filter="url(#sh)">
+          <rect x="190" y="196" width="160" height="112" rx="24" fill="#fff"/>
+          <g stroke="url(#gA)" stroke-width="10" stroke-linecap="round"><path d="M217 242v20M235 226v52M253 237v30M271 218v68M289 233v38M307 224v56M325 243v18"/></g>
+        </g>
+        <g class="float slow" filter="url(#sh)">
+          <path d="M45 78h104a24 24 0 0 1 24 24v36a24 24 0 0 1-24 24H98l-28 24 5-24H45a24 24 0 0 1-24-24v-36a24 24 0 0 1 24-24z" fill="url(#gC)"/>
+          <text x="97" y="131" text-anchor="middle" font-size="31" font-weight="800" fill="#4b2f00" font-family="system-ui,sans-serif">Hello!</text>
+        </g>
+        <g class="float" filter="url(#sh)">
+          <circle cx="441" cy="105" r="45" fill="url(#gD)"/>
+          <path d="M421 106l14 14 28-29" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g class="float slow" filter="url(#sh)">
+          <rect x="243" y="332" width="54" height="76" rx="27" fill="url(#gC)"/>
+          <path d="M227 370c0 60 86 60 86 0M270 416v16M246 432h48" fill="none" stroke="#4a3bd1" stroke-width="9" stroke-linecap="round"/>
+          <path d="M256 354h28M256 368h28" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <circle class="float" cx="66" cy="326" r="19" fill="url(#gD)"/><circle class="float slow" cx="469" cy="383" r="13" fill="url(#gB)"/><circle cx="346" cy="38" r="9" fill="url(#gC)"/>
+      </svg>
+    </div>
+    <div class="features">
+      <div><i class="c1">🎧</i><b data-i18n="f1t"></b><span data-i18n="f1d"></span></div>
+      <div><i class="c2">✅</i><b data-i18n="f2t"></b><span data-i18n="f2d"></span></div>
+      <div><i class="c3">🗣️</i><b data-i18n="f3t"></b><span data-i18n="f3d"></span></div>
+      <div><i class="c4">🎙️</i><b data-i18n="f4t"></b><span data-i18n="f4d"></span></div>
+    </div>
+    <h2 id="lessonsTop" data-i18n="choose"></h2>
+    <div id="levels" class="tabs" role="group"></div>
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <section id="view-lesson" hidden>
+    <a href="#home" class="back" data-i18n="back"></a>
+    <h2 id="lessonTitle"></h2>
+    <ol id="steps" class="steps"></ol>
+    <p id="hint" class="hint"></p>
+    <div class="grid">
+      <div class="playercol">
+        <div class="stage"><video id="video" playsinline preload="metadata" disablepictureinpicture></video><div id="mask" data-i18n="maskText" hidden></div></div>
+        <div class="controls">
+          <button id="playBtn" class="primary"></button>
+          <button id="restartBtn" data-i18n="restart"></button>
+          <input id="seek" type="range" min="0" max="1000" value="0">
+          <span id="time">0:00</span>
+        </div>
+        <div class="controls" id="speeds"><span data-i18n="speed"></span><button data-rate="1">1x</button><button data-rate="0.75">0.75x</button><button data-rate="0.5">0.5x</button></div>
+      </div>
+      <div class="panelcol">
+        <div class="panel" data-step="0">
+          <h3 data-i18n="listenTitle"></h3><p data-i18n="listenText"></p>
+          <button class="primary next" data-i18n="toTasks"></button>
+        </div>
+        <div class="panel" data-step="1">
+          <div id="tasks"></div>
+          <div class="row"><button id="checkBtn" class="primary" data-i18n="check"></button><button id="answersBtn" data-i18n="showAns" hidden></button><button id="resetBtn" data-i18n="retry"></button></div>
+          <p id="score" class="status result" role="status"></p>
+          <button class="next" data-i18n="toShadow"></button>
+        </div>
+        <div class="panel" data-step="2">
+          <div class="row between"><strong id="repInfo"></strong><button id="hideBtn" class="primary"></button></div>
+          <ol class="transcript" id="transcriptShadow"></ol>
+          <p id="blindBox" class="blind" data-i18n="blind" hidden></p>
+          <label class="check"><input type="checkbox" id="loopLine"> <span data-i18n="loop"></span></label>
+          <button class="next" data-i18n="toRecord"></button>
+        </div>
+        <div class="panel" data-step="3">
+          <h3 data-i18n="recTitle"></h3><p data-i18n="phones"></p>
+          <label class="check"><input type="checkbox" id="withVideo" checked> <span data-i18n="withVideo"></span></label>
+          <div class="row"><button id="recBtn" class="rec"></button></div>
+          <p id="recStatus" class="status" role="status"></p>
+          <div id="compare" hidden>
+            <audio id="myAudio" controls></audio>
+            <div class="row"><button id="cmpOrig" data-i18n="orig"></button><button id="cmpMine" data-i18n="mine"></button><button id="cmpBoth" data-i18n="both"></button><button id="cmpStop" data-i18n="stop"></button></div>
+            <button id="toggleCmpText" data-i18n="toggleText"></button>
+            <div id="cmpTextBox" hidden><p class="small" data-i18n="cmpHelp"></p><ol class="transcript" id="transcriptCompare"></ol></div>
+          </div>
+          <button class="next" data-i18n="toRate"></button>
+        </div>
+        <div class="panel" data-step="4">
+          <h3 data-i18n="rateTitle"></h3>
+          <form id="sendForm">
+            <label><span data-i18n="name"></span><input name="student" required maxlength="80" autocomplete="name"></label>
+            <label><span data-i18n="klass"></span><input name="klass" required maxlength="20"></label>
+            <div id="ratings"></div>
+            <label><span data-i18n="hard"></span><textarea name="hard" id="hardWords" maxlength="300" rows="2"></textarea></label>
+            <label><span data-i18n="question"></span><textarea name="question" maxlength="500" rows="2"></textarea></label>
+            <label class="check"><input type="checkbox" name="consent" required> <span data-i18n="consent"></span></label>
+            <div id="summary" class="summary"></div>
+            <button type="submit" class="wa big" data-i18n="sendWa"></button>
+          </form>
+          <p id="sendStatus" class="status" role="status"></p>
+          <div id="waSteps" class="waSteps" hidden>
+            <a id="waLink" class="btn wa" target="_blank" rel="noopener" data-i18n="openWa"></a>
+            <p data-i18n="audioStep"></p>
+            <div class="row"><button type="button" id="shareBtn" data-i18n="share"></button><button type="button" id="dlBtn" class="primary" data-i18n="dl"></button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-method" class="sheet" hidden>
+    <h2 data-i18n="methodTitle"></h2>
+    <ol class="method"><li data-i18n="m1"></li><li data-i18n="m2"></li><li data-i18n="m3"></li><li data-i18n="m4"></li><li data-i18n="m5"></li><li data-i18n="m6"></li></ol>
+    <p class="hint" data-i18n="methodTip"></p>
+  </section>
+
+  <section id="view-feedback" class="sheet" hidden>
+    <h2 data-i18n="contactTitle"></h2>
+    <form id="fbForm">
+      <label><span data-i18n="yourName"></span><input name="student" maxlength="80"></label>
+      <label><span data-i18n="type"></span><select name="kind"><option value="q" data-i18n="q"></option><option value="comment" data-i18n="comment"></option></select></label>
+      <label><span data-i18n="message"></span><textarea name="message" required maxlength="700" rows="5"></textarea></label>
+      <button type="submit" class="wa big" data-i18n="sendWa"></button>
+    </form>
+    <p id="fbStatus" class="status" role="status"></p>
+    <a id="fbLink" class="btn wa" target="_blank" rel="noopener" data-i18n="fbLink" hidden></a>
+  </section>
+</main>
+</div>
+<script src="config.js"></script>
+<script src="i18n.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
