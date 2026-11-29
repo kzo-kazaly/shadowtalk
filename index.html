@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadowing — ағылшынша ілесіп айту</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#home">Shadow<span>Talk</span></a>
+  <nav><a href="#home">Сабақтар</a><a href="#method">Әдіс</a><a href="#feedback">Пікір / сұрақ</a></nav>
+</header>
+<main>
+  <section id="view-home">
+    <h1>Тыңда. Ілесіп айт. Өзіңді тексер.</h1>
+    <p class="lead">Shadowing әдісімен ағылшынша тыңдап түсіну мен айтылымды жаттықтыр. Деңгейіңді таңда.</p>
+    <div id="levels" class="tabs" role="group" aria-label="Деңгей"></div>
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <section id="view-lesson" hidden>
+    <a href="#home" class="back">← Сабақтар тізімі</a>
+    <h2 id="lessonTitle"></h2>
+    <ol id="steps" class="steps"></ol>
+    <p id="hint" class="hint"></p>
+    <div class="grid">
+      <div class="playercol">
+        <div class="stage">
+          <video id="video" playsinline preload="metadata" disablepictureinpicture></video>
+          <div id="mask" hidden>субтитр жасырылды</div>
+        </div>
+        <div class="controls">
+          <button id="playBtn" class="primary">▶ Ойнату</button>
+          <button id="restartBtn">⟲ Басынан</button>
+          <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Видео уақыты">
+          <span id="time">0:00</span>
+        </div>
+        <div class="controls" id="speeds"><span>Жылдамдық:</span>
+          <button data-rate="1">1x</button><button data-rate="0.75">0.75x</button><button data-rate="0.5">0.5x</button>
+        </div>
+      </div>
+      <div class="panelcol">
+
+        <div class="panel" data-step="0">
+          <h3>Мұқият тыңда</h3>
+          <p>Видеоны кемінде бір рет соңына дейін көр. Мәтін әзірге жасырын. Кім, не туралы сөйлеп жатыр?</p>
+          <button class="primary next">Тапсырмаларға өту →</button>
+        </div>
+
+        <div class="panel" data-step="1">
+          <div id="tasks"></div>
+          <div class="row"><button id="checkBtn" class="primary">Тексеру</button><button id="resetBtn">Қайта орындау</button></div>
+          <p id="score" class="status" role="status"></p>
+          <button class="next">Shadowing-ке өту →</button>
+        </div>
+
+        <div class="panel" data-step="2">
+          <div class="row between">
+            <strong id="repInfo"></strong>
+            <button id="hideBtn" class="primary">Мәтінді жасыру (Hide Text)</button>
+          </div>
+          <ol class="transcript" id="transcriptShadow"></ol>
+          <p id="blindBox" class="blind" hidden>🙈 Мәтін жасырылды.<br>Тек есту арқылы, аудиомен бір уақытта айт.</p>
+          <label class="check"><input type="checkbox" id="loopLine"> Таңдалған сөйлемді қайталап ойнату</label>
+          <button class="next">Дауысты жазуға өту →</button>
+        </div>
+
+        <div class="panel" data-step="3">
+          <h3>Дауысыңды жаз және салыстыр</h3>
+          <p>🎧 <b>Құлаққап ки</b>, әйтпесе түпнұсқа дауыс та жазылып кетеді.</p>
+          <label class="check"><input type="checkbox" id="withVideo" checked> Жазу кезінде видео қатар ойнасын</label>
+          <div class="row"><button id="recBtn" class="rec">● Жазу (Record)</button></div>
+          <p id="recStatus" class="status" role="status"></p>
+          <div id="compare" hidden>
+            <audio id="myAudio" controls></audio>
+            <div class="row">
+              <button id="cmpOrig">▶ Түпнұсқа</button>
+              <button id="cmpMine">▶ Менің дауысым</button>
+              <button id="cmpBoth">▶ Екеуі бірге</button>
+              <button id="cmpStop">■ Тоқтату</button>
+            </div>
+            <button id="toggleCmpText">Мәтінді көрсету / жасыру</button>
+            <div id="cmpTextBox" hidden>
+              <p class="small">⇄ батырмасы сол сөйлемді алдымен түпнұсқадан, кейін шамамен сәйкес тұсын сенің жазбаңнан ойнатады. Қиын болған сөзді бас, ол тізімге қосылады.</p>
+              <ol class="transcript" id="transcriptCompare"></ol>
+            </div>
+          </div>
+          <button class="next">Өзімді бағалау →</button>
+        </div>
+
+        <div class="panel" data-step="4">
+          <h3>Өзіңді бағала және мұғалімге жібер</h3>
+          <form id="sendForm">
+            <label>Аты-жөні <input name="student" required maxlength="80" autocomplete="name"></label>
+            <label>Сыныбы <input name="klass" required maxlength="20"></label>
+            <div id="ratings"></div>
+            <label>Қиын болған сөздер <textarea name="hard" id="hardWords" maxlength="500" rows="2"></textarea></label>
+            <label>Мұғалімге сұрақ немесе пікір <textarea name="question" maxlength="1000" rows="2"></textarea></label>
+            <label class="check"><input type="checkbox" name="consent" required> Дауыс жазбамды мұғалімге жіберуге ата-анам келісім берді</label>
+            <div id="summary" class="summary"></div>
+            <button type="submit" id="sendBtn" class="primary">Мұғалімге жіберу</button>
+          </form>
+          <p id="sendStatus" class="status" role="status"></p>
+          <div id="manual" class="row" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-method" hidden>
+    <h2>Shadowing әдісі</h2>
+    <ol class="method">
+      <li><b>Тыңдау:</b> аудионы мұқият тыңда.</li>
+      <li><b>Түсіну:</b> тапсырмаларды мәтінге қарамай орында.</li>
+      <li><b>Мәтінмен қайталау:</b> мәтінге қарап, дауыстап бірге айт (2 рет).</li>
+      <li><b>Соқыр қайталау (Blind Shadowing):</b> Hide Text батырмасын басып, тек есту арқылы ілес.</li>
+      <li><b>Record &amp; Compare:</b> даусыңды жазып, түпнұсқамен салыстыр.</li>
+      <li><b>Рефлексия:</b> өзіңді бағалап, нәтижені мұғалімге жібер.</li>
+    </ol>
+    <p>Басында 0.75x не 0.5x жылдамдықты таңдап, кейін 1x-ке көшуге болады.</p>
+  </section>
+
+  <section id="view-feedback" hidden>
+    <h2>Пікір қалдыру немесе сұрақ қою</h2>
+    <form id="fbForm" class="narrow">
+      <label>Атың (міндетті емес) <input name="student" maxlength="80"></label>
+      <label>Түрі <select name="kind"><option>Пікір</option><option>Сұрақ</option></select></label>
+      <label>Мәтіні <textarea name="message" required maxlength="1000" rows="5"></textarea></label>
+      <button type="submit" class="primary">Жіберу</button>
+    </form>
+    <p id="fbStatus" class="status" role="status"></p>
+    <div id="fbManual" class="row" hidden></div>
+  </section>
+</main>
+<footer>Оқушыларға арналған ғылыми жоба. Видео үзінділердің құқығы өз авторларына тиесілі; тек оқу мақсатына дайындалды.</footer>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
